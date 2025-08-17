@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <h1><a href="/">📝 Mini Messageboard</a></h1>
+                <div class="nav-links">
+                    <a href="/" class="nav-link">Home</a>
+                    <a href="/new" class="nav-link new-message-btn">+ New Message</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <main>
+        <div class="container">
+            <div class="message-detail">
+                <div class="breadcrumb">
+                    <a href="/">← Back to Messages</a>
+                </div>
+                
+                <h2>💬 Message Details</h2>
+                
+                <div class="message-card full-message">
+                    <div class="message-header">
+                        <div class="user-info">
+                            <span class="user-avatar">👤</span>
+                            <div class="user-details">
+                                <strong class="username"><%= message.user %></strong>
+                                <span class="message-date">
+                                    Posted on <%= message.added.toLocaleDateString('en-US', { 
+                                        weekday: 'long', 
+                                        year: 'numeric', 
+                                        month: 'long', 
+                                        day: 'numeric' 
+                                    }) %>
+                                    at <%= message.added.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) %>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="message-id">
+                            #<%= messageId + 1 %>
+                        </div>
+                    </div>
+                    
+                    <div class="message-content full-content">
+                        <p><%= message.text %></p>
+                    </div>
+                    
+                    <div class="message-meta">
+                        <span class="message-length">
+                            <%= message.text.length %> characters
+                        </span>
+                        <span class="time-ago" data-date="<%= message.added.toISOString() %>">
+                            <!-- Time ago will be calculated by JavaScript -->
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <a href="/" class="back-btn">← Back to All Messages</a>
+                    <a href="/new" class="cta-button">Write New Message</a>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>&copy; 2025 Mini Messageboard. Built with Express.js and EJS.</p>
+    </footer>
+
+    <script>
+        // Calculate and display time ago
+        function timeAgo(date) {
+            const now = new Date();
+            const diffInMs = now - date;
+            const diffInMins = Math.floor(diffInMs / (1000 * 60));
+            const diffInHours = Math.floor(diffInMs / (1000 * 60 * 60));
+            const diffInDays = Math.floor(diffInMs / (1000 * 60 * 60 * 24));
+
+            if (diffInMins < 1) return 'Just now';
+            if (diffInMins < 60) return `${diffInMins} minute${diffInMins > 1 ? 's' : ''} ago`;
+            if (diffInHours < 24) return `${diffInHours} hour${diffInHours > 1 ? 's' : ''} ago`;
+            return `${diffInDays} day${diffInDays > 1 ? 's' : ''} ago`;
+        }
+
+        const timeAgoElement = document.querySelector('.time-ago');
+        if (timeAgoElement) {
+            const dateStr = timeAgoElement.getAttribute('data-date');
+            const date = new Date(dateStr);
+            timeAgoElement.textContent = timeAgo(date);
+        }
+    </script>
+</body>
+</html>

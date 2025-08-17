@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <h1><a href="/">📝 Mini Messageboard</a></h1>
+                <div class="nav-links">
+                    <a href="/" class="nav-link">Home</a>
+                    <a href="/new" class="nav-link new-message-btn">+ New Message</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <main>
+        <div class="container">
+            <div class="header-section">
+                <h2>Welcome to the Mini Messageboard!</h2>
+                <p>Share your thoughts and see what others are saying.</p>
+                <a href="/new" class="cta-button">Write a Message</a>
+            </div>
+
+            <div class="messages-section">
+                <h3>Recent Messages (<%= messages.length %>)</h3>
+                
+                <% if (messages.length === 0) { %>
+                    <div class="no-messages">
+                        <p>No messages yet. Be the first to share something!</p>
+                        <a href="/new" class="cta-button">Post First Message</a>
+                    </div>
+                <% } else { %>
+                    <div class="messages-container">
+                        <% messages.forEach((message, index) => { %>
+                            <div class="message-card">
+                                <div class="message-header">
+                                    <div class="user-info">
+                                        <span class="user-avatar">👤</span>
+                                        <strong class="username"><%= message.user %></strong>
+                                    </div>
+                                    <span class="message-date">
+                                        <%= message.added.toLocaleDateString() %> at 
+                                        <%= message.added.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) %>
+                                    </span>
+                                </div>
+                                <div class="message-content">
+                                    <p><%= message.text %></p>
+                                </div>
+                                <div class="message-actions">
+                                    <a href="/message/<%= index %>" class="open-btn">Open Message</a>
+                                </div>
+                            </div>
+                        <% }) %>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>&copy; 2025 Mini Messageboard. Built with Express.js and EJS.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <h1><a href="/">📝 Mini Messageboard</a></h1>
+                <div class="nav-links">
+                    <a href="/" class="nav-link">Home</a>
+                    <a href="/new" class="nav-link new-message-btn">+ New Message</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <main>
+        <div class="container">
+            <div class="error-page">
+                <div class="error-icon">❌</div>
+                <h2>Oops! Something went wrong</h2>
+                <p class="error-message"><%= error %></p>
+                <div class="error-actions">
+                    <a href="/" class="cta-button">Go Home</a>
+                    <a href="/new" class="back-btn">Write a Message</a>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>&copy; 2025 Mini Messageboard. Built with Express.js and EJS.</p>
+    </footer>
+</body>
+</html>
